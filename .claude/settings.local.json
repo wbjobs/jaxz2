@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn -q -pl july-common/common-db -am compile -DskipTests)"
+    ]
+  }
+}
