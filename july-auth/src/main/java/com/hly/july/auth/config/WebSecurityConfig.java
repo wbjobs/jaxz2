@@ -36,10 +36,11 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 //                .and().csrf().disable();
         http.csrf().disable();
         http
-                .requestMatchers().antMatchers("/oauth/**","/login/**","/logout/**")
+                .requestMatchers().antMatchers("/oauth/**","/login/**","/logout/**","/clients/**")
                 .and()
                 .authorizeRequests()
                 .antMatchers("/oauth/**").authenticated()
+                .antMatchers("/clients/**").authenticated()
                 .and()
                 .formLogin().permitAll(); //新增login form支持用户登录及授权
 //        http.authorizeRequests()

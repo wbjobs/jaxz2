@@ -210,6 +210,7 @@ public class AuthorizationServerConfig extends AuthorizationServerConfigurerAdap
 
 
 
+    @Bean
     public ClientDetailsService clientDetailsService() {
         JdbcClientDetailsServiceImpl jdbcClientDetailsService = new JdbcClientDetailsServiceImpl(dataSource);
 //        jdbcClientDetailsService.setFindClientDetailsSql(AuthConstants.FIND_CLIENT_DETAILS_SQL);
