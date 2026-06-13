@@ -5,7 +5,9 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * @author Linyuan Hou
@@ -23,6 +25,10 @@ public class LoginUser implements UserDetails {
     private Boolean isCredentialsNonExpired = true;
     private Boolean isEnabled = true;
     private List<SimpleGrantedAuthority> authorities = new ArrayList<>();
+    /** 角色集合，如 ROLE_USER、ROLE_ADMIN */
+    private Set<String> roles = new HashSet<>();
+    /** 权限列表，如 RESOURCE_USER.VIEW、RESOURCE_VIDEO.CREATE */
+    private Set<String> permissions = new HashSet<>();
     private String jti;
 
     @Override

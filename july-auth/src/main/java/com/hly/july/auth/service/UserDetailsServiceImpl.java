@@ -61,12 +61,17 @@ public class UserDetailsServiceImpl implements UserDetailsService {
         }
 
         Set<SimpleGrantedAuthority> grantedAuthorities = new HashSet();
+        Set<String> permissions = new HashSet<>();
+        Set<String> roles = new HashSet<>();
+
         //查询用户具有的权限
         Set<String> authoritySet = JulyAuthorityUtils.authorityClassifyString2Set(user.getAuthority());
         if(!CollectionUtils.isEmpty(authoritySet)) {
             log.info("This userId:"+user.getUserId()+" has Authorities:{}", authoritySet.toString());
             authoritySet.stream().forEach(author -> {
-                grantedAuthorities.add(new SimpleGrantedAuthority(author.toUpperCase()));
+                String authorityUpper = author.toUpperCase();
+                permissions.add(authorityUpper);
+                grantedAuthorities.add(new SimpleGrantedAuthority(authorityUpper));
             });
         }else{
             log.info("This userId:"+user.getUserId()+" has no Authority.");
@@ -74,9 +79,11 @@ public class UserDetailsServiceImpl implements UserDetailsService {
         Set<String> roleSet = JulyAuthorityUtils.roleClassifyString2Set(user.getRole());
         log.info("roleSet:{}",roleSet.toString());
         if(!ObjectUtils.isEmpty(roleSet)) {
-            log.info("This userId:"+user.getUserId()+" has Roles:{}", authoritySet.toString());
+            log.info("This userId:"+user.getUserId()+" has Roles:{}", roleSet.toString());
             roleSet.stream().forEach(role -> {
-                grantedAuthorities.add(new SimpleGrantedAuthority(role.toUpperCase()));
+                String roleUpper = role.toUpperCase();
+                roles.add(roleUpper);
+                grantedAuthorities.add(new SimpleGrantedAuthority(roleUpper));
             });
         }else{
             log.info("This userId:"+user.getUserId()+" has no Role.");
@@ -90,6 +97,8 @@ public class UserDetailsServiceImpl implements UserDetailsService {
             throw new AccountExpiredException("此账号过期debug");
         }
         loginUser.setAuthorities(new ArrayList<SimpleGrantedAuthority>(grantedAuthorities));
+        loginUser.setRoles(roles);
+        loginUser.setPermissions(permissions);
 //        loginUser.setUsername(user.getUserId().toString());   // 通过修改这个，设定资源器自动解析token的Principal
         log.info("Login successful loginUser:{}",loginUser.toString());
         return loginUser;
