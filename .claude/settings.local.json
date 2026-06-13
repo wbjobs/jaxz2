@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls mvnw*)",
+      "Bash(where mvn:*)",
+      "Bash(mvn compile:*)"
+    ]
+  }
+}

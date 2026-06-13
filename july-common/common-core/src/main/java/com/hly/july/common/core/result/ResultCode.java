@@ -63,6 +63,9 @@ public enum ResultCode implements IResultCode,Serializable {
     USER_SOCIAL_BE_IGNORED(40003,"被对方屏蔽"),
     USER_ACTIVITY_PEER_BUSY(40004,"对方繁忙"),
     USER_ACTIVITY_PEER_OFFLINE(40005,"对方不在线"),
+    USER_SOCIAL_ALREADY_FOLLOWING(40006,"已经关注此用户"),
+    USER_SOCIAL_NOT_FOLLOWING(40007,"未关注此用户"),
+    USER_SOCIAL_CAN_NOT_FOLLOW_SELF(40008,"不能关注自己"),
 
     MEETING_SESSION_ERROR(50001,"Session错误"),
     MEETING_SESSION_FAIL(50002,"Session失败"),

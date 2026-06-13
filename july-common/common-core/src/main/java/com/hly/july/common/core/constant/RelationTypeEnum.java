@@ -15,7 +15,8 @@ public enum RelationTypeEnum {
     FRIEND(1,"friend"),
     TEMP(2,"temp"),
     BLACK(3,"black"),
-    IGNORE(4,"ignore");
+    IGNORE(4,"ignore"),
+    FOLLOW(5,"follow");
 
     private Integer code;
     private String desc;
@@ -50,6 +51,7 @@ public enum RelationTypeEnum {
         list1.add(IGNORE.getCode());
         list1.add(BLACK.getCode());
         list1.add(FRIEND.getCode());
+        list1.add(FOLLOW.getCode());
         allCodeList = Collections.unmodifiableList(list1);
 
         List<Integer> list2 = new ArrayList<>();
