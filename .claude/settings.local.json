@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn -q -pl july-common/common-db -am compile)",
+      "Bash(mvn -q -pl july-biz-user -am compile)",
+      "Bash(echo \"EXIT_PIPESTATUS=$PIPESTATUS[0]\")"
+    ]
+  }
+}
