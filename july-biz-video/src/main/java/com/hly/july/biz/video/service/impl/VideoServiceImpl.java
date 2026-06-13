@@ -4,8 +4,6 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
 import com.baomidou.mybatisplus.core.toolkit.IdWorker;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.baomidou.mybatisplus.extension.service.IService;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.google.common.base.Joiner;
 import com.hly.july.biz.video.entity.VideoSearchVO;
 import com.hly.july.biz.video.mapper.VideoInfoMapper;
@@ -33,6 +31,7 @@ import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -52,7 +51,8 @@ import java.util.Random;
  **/
 @Slf4j
 @Service
-public class VideoServiceImpl extends ServiceImpl<VideoMapper, Video> implements IService<Video> {
+@Primary
+public class VideoServiceImpl extends com.hly.july.common.db.service.impl.VideoServiceImpl {
     @Resource
     private BizUserApiService bizUserApiService;
 

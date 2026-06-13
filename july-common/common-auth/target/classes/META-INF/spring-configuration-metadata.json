@@ -1,0 +1,28 @@
+{
+  "groups": [
+    {
+      "name": "rsa.key",
+      "type": "com.hly.july.common.auth.properties.RSAKeyProperties",
+      "sourceType": "com.hly.july.common.auth.properties.RSAKeyProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "rsa.key.public-key",
+      "type": "java.security.PublicKey",
+      "sourceType": "com.hly.july.common.auth.properties.RSAKeyProperties"
+    },
+    {
+      "name": "rsa.key.public-key-file-path",
+      "type": "java.lang.String",
+      "sourceType": "com.hly.july.common.auth.properties.RSAKeyProperties",
+      "defaultValue": ""
+    },
+    {
+      "name": "rsa.key.public-key-string",
+      "type": "java.lang.String",
+      "sourceType": "com.hly.july.common.auth.properties.RSAKeyProperties"
+    }
+  ],
+  "hints": []
+}

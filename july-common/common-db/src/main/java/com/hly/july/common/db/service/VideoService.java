@@ -1,8 +1,5 @@
 package com.hly.july.common.db.service;
 
-import com.hly.july.common.db.entity.Video;
-import com.baomidou.mybatisplus.extension.service.IService;
-
 /**
  * <p>
  *  服务类
@@ -11,6 +8,6 @@ import com.baomidou.mybatisplus.extension.service.IService;
  * @author Linyuan Hou
  * @since 2021-07-18
  */
-public interface VideoService extends IService<Video> {
+public interface VideoService extends IVideoService {
 
 }
