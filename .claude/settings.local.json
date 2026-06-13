@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn -v)",
+      "Bash(mvn -pl july-gateway -am compile -DskipTests)"
+    ]
+  }
+}
