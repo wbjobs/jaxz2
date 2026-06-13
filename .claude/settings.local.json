@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find . -type d -name *gateway*)",
+      "Bash(mvn -v)",
+      "Bash(cd:*)"
+    ]
+  }
+}
